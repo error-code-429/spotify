@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to Spotify-inspired color scheme with proper contrast */
+  --background: #191414; /* Spotify dark background */
+  --foreground: #ffffff; /* White text */
+  --card: #121212; /* Dark card background */
+  --card-foreground: #ffffff; /* White card text */
+  --popover: #1db954; /* Spotify green */
+  --popover-foreground: #ffffff; /* White popover text */
+  --primary: #1db954; /* Spotify green primary */
+  --primary-foreground: #ffffff; /* White primary text */
+  --secondary: #1ed760; /* Neon green secondary */
+  --secondary-foreground: #ffffff; /* White secondary text */
+  --muted: #282828; /* Darker gray muted background */
+  --muted-foreground: #b3b3b3; /* Light gray muted text - FIXED for proper contrast */
+  --accent: #1ed760; /* Neon green accent */
+  --accent-foreground: #121212; /* Dark accent text */
+  --destructive: #ff3e3e; /* Red destructive */
+  --destructive-foreground: #ffffff; /* White destructive text */
+  --border: #404040; /* Medium gray border - FIXED for better visibility */
+  --input: #121212; /* Dark input background */
+  --ring: rgba(29, 185, 84, 0.5); /* Spotify green focus ring */
+  --chart-1: #1ed760; /* Neon green chart */
+  --chart-2: #1db954; /* Spotify green chart */
+  --chart-3: #b3b3b3; /* Gray chart */
+  --chart-4: #1db954; /* Spotify green chart */
+  --chart-5: #1ed760; /* Neon green chart */
+  --radius: 0.5rem; /* Rounded corners */
+  --sidebar: #121212; /* Dark sidebar */
+  --sidebar-foreground: #ffffff; /* White sidebar text */
+  --sidebar-primary: #1db954; /* Spotify green sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #1ed760; /* Neon green sidebar accent */
+  --sidebar-accent-foreground: #121212; /* Dark sidebar accent text */
+  --sidebar-border: #404040; /* Medium gray sidebar border */
+  --sidebar-ring: rgba(29, 185, 84, 0.5); /* Spotify green sidebar focus ring */
+}
+
+.dark {
+  /* Dark mode uses same colors since we're already dark themed */
+  --background: #191414;
+  --foreground: #ffffff;
+  --card: #121212;
+  --card-foreground: #ffffff;
+  --popover: #1db954;
+  --popover-foreground: #ffffff;
+  --primary: #1db954;
+  --primary-foreground: #ffffff;
+  --secondary: #1ed760;
+  --secondary-foreground: #ffffff;
+  --muted: #282828;
+  --muted-foreground: #b3b3b3; /* FIXED - proper contrast */
+  --accent: #1ed760;
+  --accent-foreground: #121212;
+  --destructive: #ff3e3e;
+  --destructive-foreground: #ffffff;
+  --border: #404040; /* FIXED - better visibility */
+  --input: #121212;
+  --ring: rgba(29, 185, 84, 0.5);
+  --chart-1: #1ed760;
+  --chart-2: #1db954;
+  --chart-3: #b3b3b3;
+  --chart-4: #1db954;
+  --chart-5: #1ed760;
+  --sidebar: #121212;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #1db954;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1ed760;
+  --sidebar-accent-foreground: #121212;
+  --sidebar-border: #404040;
+  --sidebar-ring: rgba(29, 185, 84, 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added custom animations for music waves and smooth transitions */
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(29, 185, 84, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(29, 185, 84, 0.6);
+  }
+}
+
+.wave-animation {
+  animation: wave 2s ease-in-out infinite;
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Added scroll animations and visual enhancements */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+/* Added scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #1db954, #1ed760);
+  transform-origin: left;
+  z-index: 100;
+}
+
+/* Added section reveal animation */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.section-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Added hover effects for interactive elements */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(29, 185, 84, 0.2);
+}
+
+/* Added gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #1db954, #1ed760);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Added smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
